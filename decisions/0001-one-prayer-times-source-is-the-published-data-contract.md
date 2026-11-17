@@ -1,6 +1,6 @@
 # 0001 — One prayer-times source: the published ACJU files, made a contract
 
-- **Status:** proposed — pending Shehan's answers (the S15 planning sheet, Q10 and Q11)
+- **Status:** accepted 2026-11-17 — Shehan answered "ok" in the owner's notes (S15 Q10, Q11)
 - **Date:** 2026-11-16
 - **Applies to:** Prayer-Time-Site (the home of the data), Salah-board, the desktop's prayer
   popout (`the desktop bar's fetcher`), and any later faith app.
