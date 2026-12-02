@@ -4,13 +4,13 @@ The project is done (26 Nov 2026): the site as it is now is final. Only these re
 
 # 🟡 ANSWER HERE
 
-- [ ] **Say yes to the data fix** (branch `claude/heuristic-kilby-26722e`): 6 files corrected from ACJU's current PDFs and Hanafi asr added ([recheck](docs/general/acju-recheck.md)). Merge and deploy steps are in HANDOFF.md.
+- [x] ✅ done 26 Nov (merge `54c187b` is on `main`, undo tag `pre-acju-2026`; fable-sprint OPEN-QUESTIONS 0.23) **Say yes to the data fix** (branch `claude/heuristic-kilby-26722e`): 6 files corrected from ACJU's current PDFs and Hanafi asr added ([recheck](docs/general/acju-recheck.md)). Merge and deploy steps are in HANDOFF.md.
 - [ ] **Email ACJU about Nallur** (info@acju.lk). Their answer would unblock PT-5. Draft:
   > Assalamu alaikum. In the ACJU prayer timetable, Zone 02 lists "Jaffna, Nallur". Could you
   > confirm whether this Nallur is the Nallur Grama Niladhari division in Poonakary DS
   > (Kilinochchi district), or Nallur in Jaffna town? We publish your timetable at
   > pray.sakina.lk and want the zone boundary to match yours exactly. Jazakallahu khairan.
-- [ ] **Deploy the Worker once** so the repointed text is live (needs your Cloudflare login):
+- [x] ✅ done 26 Nov (fable-sprint OPEN-QUESTIONS 0.18) **Deploy the Worker once** so the repointed text is live (needs your Cloudflare login):
   `bash build/make-site.sh _site && npx wrangler deploy`
 
 ## Closed 26 Nov (your calls)
