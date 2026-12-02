@@ -1,6 +1,6 @@
 # 0002 — One layout and one palette pair ship; the previews are archived
 
-- **Status:** proposed — pending Shehan's answers (the S15 planning sheet, Q12, Q13, Q14)
+- **Status:** closed, not adopted, 2026-12-02 on Shehan's word (re-decide sitting RD16): on 25 Nov he said the site is fine as it is and PT-4 was closed. Was proposed — pending Shehan's answers (the S15 planning sheet, Q12, Q13, Q14)
 - **Date:** 2026-11-16
 
 ## Context

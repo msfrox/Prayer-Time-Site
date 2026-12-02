@@ -1,6 +1,6 @@
 # 0001 — One prayer-times source: the published ACJU files, made a contract
 
-- **Status:** proposed — pending Shehan's answers (the S15 planning sheet, Q10 and Q11)
+- **Status:** accepted 2026-12-02 on Shehan's word (re-decide sitting RD16): built and live since November. The site's address is now `pray.sakina.lk` (moved 25 to 26 Nov); where the text says `pray.gear.lk`, read the new address. Was proposed — pending Shehan's answers (the S15 planning sheet, Q10 and Q11)
 - **Date:** 2026-11-16
 - **Applies to:** Prayer-Time-Site (the home of the data), Salah-board, the desktop's prayer
   popout (`the desktop bar's fetcher`), and any later faith app.
