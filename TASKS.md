@@ -139,6 +139,7 @@ development override; put the manifest `revision` in the published `prayer-times
 Done when: with no Prayer-Time-Site checkout and no network, the popout still shows times
 from the cache; a corrupted download is rejected and the old set stays.
 Depends on: PT-1 merged and live.
+**Status 2026-12-06: done and live** (found built during the the owner's desktop close-out; this line was never written): the desktop bar `716718b` (synced from the manifest into `its cache`, SHA-256 checked, whole-set swap, previous set kept, `revision` published) and `843d647` (pray.sakina.lk first, pray.gear.lk as the stand-in). `test/test_prayer_fetch.py` 21/21, including "no checkout and no network shows the cached times" and "a corrupted download is rejected and the old set stays". Live: the cache's current set is `2026-11-26.3`, `prayer-times.json` says `dataSource: cache`, last check clean. gear.lk can retire once Salah-board reads sakina.lk too.
 
 ## Later (not carded)
 
