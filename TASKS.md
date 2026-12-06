@@ -124,6 +124,14 @@ Done when: the new host serves the site and data, the old one redirects without 
 Needs Shehan: the host name, DNS, and the deploy (a push to `main` deploys).
 Don't: change the layout or the look.
 
+### PT-7 — Switch off the data on pray.gear.lk             [Sonnet] · effort low · ~30 min
+Status 2026-12-06: **carded, waits on Shehan** (questions page: PT10 for what happens to the old pages; K29, updating the live board).
+Why: ADR 0001 Amendment 1, rule 1: one address. pray.gear.lk still answers `/data/` only so older board versions keep getting timetable updates.
+Context to read: ADR 0001 Amendment 1; `build/make-gear-redirect.sh`; `.github/workflows/pages.yml`; `build/verify-site.sh --gear`; the PT-6 status above.
+Do: only after all three are true: (1) Shehan has updated the live board and its server log shows `timetable auto-check (https://pray.sakina.lk/data/)` (Salah-board SB-11's last step); (2) the desktop bar R33 is live; (3) Shehan has answered PT10. Then, per his answer: either the gear.lk build stops shipping `data/` and keeps the page redirects, or Pages is switched off and the DNS record removed (the second is Shehan's hands: repo settings and DNS). Update `verify-site.sh --gear`, README, SCHEMA.md and the PT-6 status so nothing says gear.lk serves data.
+Done when: `curl -sI https://pray.gear.lk/data/manifest.json` is not a 200; `https://pray.sakina.lk/data/manifest.json` still is; the bar's `its cache's state.json` shows a clean check after the switch; `npm test` and `verify-site` pass.
+Don't: switch it off while boards on a version before v0.11.0 still read it: they would stop getting timetable updates and say nothing. Don't touch pray.sakina.lk's `/data/` or its CORS header.
+
 ---
 
 ## Requests to other repos
@@ -140,6 +148,12 @@ Done when: with no Prayer-Time-Site checkout and no network, the popout still sh
 from the cache; a corrupted download is rejected and the old set stays.
 Depends on: PT-1 merged and live.
 **Status 2026-12-06: done and live** (found built during the the owner's desktop close-out; this line was never written): the desktop bar `716718b` (synced from the manifest into `its cache`, SHA-256 checked, whole-set swap, previous set kept, `revision` published) and `843d647` (pray.sakina.lk first, pray.gear.lk as the stand-in). `test/test_prayer_fetch.py` 21/21, including "no checkout and no network shows the cached times" and "a corrupted download is rejected and the old set stays". Live: the cache's current set is `2026-11-26.3`, `prayer-times.json` says `dataSource: cache`, last check clean. gear.lk can retire once Salah-board reads sakina.lk too.
+
+### PT-R2, PT-R3, PT-R4 — the readers' side of ADR 0001 Amendment 1 (6 Dec 2026)
+The full cards live in the readers' repos; this is the pointer only.
+- **PT-R2 = Salah-board `SB-15`**: bundle the current revision in the release, and the release steps refuse a bundle that is behind.
+- **PT-R3 = the desktop bar `R33`**: the fetcher stops reading this repo's folder on a first fill and lists pray.sakina.lk only.
+- **PT-R4 = the desktop settings app `BS-27`**: the prayer page reads the bar's synced set, not this repo's folder.
 
 ## Later (not carded)
 

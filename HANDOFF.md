@@ -1,46 +1,47 @@
-# HANDOFF — Prayer-Time-Site
+# HANDOFF — Prayer-Time-Site (2026-12-06)
 
-> **Questions for Shehan are on the questions page, not in this repo** (since 3 Dec 2026). `q open "Prayer-Time-Site"` lists what is open (2 open cards on 3 Dec); `q add "Prayer-Time-Site" '<card JSON>'` asks him; `q answers`, then `q record`, take his answers. Add no questions file here.
-
+Questions for Shehan are on the questions page (`q open "Prayer-Time-Site"`), not in this repo.
 _Replace this file at the end of every session; git history keeps the old versions._
 
-## Current state (2026-11-26, ACJU recheck)
+## State
+- The project is done as a site (Shehan, 26 Nov). What is left is the data contract's loose ends.
+- Live data is revision `2026-11-26.3` (ACJU's 2026-09-15 edition, `asrHanafi` on every day) on both
+  https://pray.sakina.lk/data/ and https://pray.gear.lk/data/. The ACJU recheck branch is merged and pushed.
+- **One prayer-time source: planned 6 Dec.** ADR 0001 already made the published files the one source and
+  it is accepted. A read of every reader found four loose copies; **ADR 0001 Amendment 1** adds five rules
+  (one address; a copy is a synced set; one synced set per machine; nothing reads this repo's folder; a
+  release's bundled copy equals the published revision). Proposed, decided on default, not seen by Shehan (PT9).
+- PT-R1 (the bar syncs from the manifest) is done and live. Salah-board SB-11 and SB-13 are in v0.11.0;
+  the live board is not on v0.11.0 yet.
 
-- **Data fix ready, NOT merged or pushed:** branch `claude/heuristic-kilby-26722e`, three commits on top of `main`:
-  1. fix(data): zone 05 Feb/Apr/Jun/Sep/Nov held zone 06's table (since the first commit; ACJU's 2025
-     Kurunegala pages were labelled `Zone: 05`) and zone 10 May had ACJU's 2025 values, which 2026 corrects (43 cells).
-     Revision `2026-11-26.2`, `source.edition`.
-  2. feat(data): optional `asrHanafi` on every day of all 156 files (ACJU's new column). Revision `2026-11-26.3`.
-  3. docs: the report, research index, BUGS, the owner's notes, TASKS, this file, and `sources/` (checksum lists only).
-- **ACJU PDFs are kept out of git** (public repo): both editions on a private machine under `(private archive)/` (`PDF/` = 2025, `PDF-2026-09-15/`) and on a private server under `(private archive)/`; see `sources/README.md`.
-- **Recheck result** ([summary](docs/general/acju-recheck.md), [raw](docs/research-raw/acju-recheck-2026-11-26.md)): ACJU's
-  current 156 PDFs (made 15 Sep 2026, no edition printed) match 150 files exactly; the Shafi'i times changed only in zone 10 May.
-  Read three ways (poppler text, pdfminer, OCR of all 33,306 cells); all agree. Our data was typed from the 2025 edition (151/156 exact).
-- Checks on the branch: `npm test` 87/87, `build/validate.js` 28/28, `make-site` + `verify-site` ok, Salah-board
-  `check_zone_file` passes all 157 files, the desktop bar `the fetcher` (override mode) reads revision `.3`.
-- Unchanged from before: the site at https://pray.sakina.lk is deployed by hand (`wrangler`); pray.gear.lk (Pages, deploys
-  on push to `main`) redirects pages but still serves `/data/` for the Salah-board.
+## Next
+Cards from the plan, in the order they can run. The first three are independent and ready now:
+1. **Salah-board `SB-15`** (Sonnet): re-bundle the current revision, add `sync-data.py --check-published` to the release steps.
+2. **the desktop bar `R33`** (Sonnet): fetcher stops reading this repo's folder; pray.sakina.lk only.
+3. **the desktop settings app `BS-27`** (Sonnet): the prayer page reads the bar's synced set.
+4. **`PT-7` here** (Sonnet, last): switch off `/data/` on pray.gear.lk. Waits on the live board update (K29),
+   R33 live, and Shehan's answer to PT10.
 
-## Resume: merge and deploy (Shehan's one yes)
+## Checked
+- 6 Dec: both live manifests read `2026-11-26.3`; the bar's cache `current` is `2026-11-26.3`; Salah-board's
+  bundled set is `2026-11-16.1` and differs from live in six files' times (zone 05 ×5, zone 10 May), zone 01 the same.
+- Nothing was built or run this session: ADR amendment and cards only.
 
-Live data feeds the site, the Salah-board (polls `pray.gear.lk/data/`) and the bar (reads `Prayer-Time-Site/data/`
-first, then `pray.sakina.lk/data/`). From the main checkout `Prayer-Time-Site`:
-
-1. `chmod -R u+w data assets .github` (they may be mode 555)
-2. `git checkout main && git merge --no-ff claude/heuristic-kilby-26722e` (fix only, without Hanafi:
-   merge the fix(data) commit alone; the later commits then need cherry-picking, and the docs describe the Hanafi field)
-3. `npm test`
-4. `git push origin main` → Pages redeploys pray.gear.lk; the Salah-board picks up revision `.3` on its next refresh
-5. `bash build/make-site.sh _site && npx wrangler deploy` → pray.sakina.lk (needs Shehan's Cloudflare login)
-
-The bar sees the new data as soon as step 2 lands in the main checkout.
-
-Still open for Shehan otherwise: ACJU's Nallur answer (PT-5).
+## Held
+- 3 docs commits from before today plus today's are local, not pushed: the repo is public and a push to `main`
+  runs the Pages deploy for pray.gear.lk. Docs only, so safe to push on Shehan's yes.
+- Open on the questions page: PT9 (the amendment), PT10 (old pages when gear.lk's data goes), K37 (email ACJU
+  about Nallur, PT-5), K39 (deploy the Worker on every push).
 
 ## Gotchas
-
+- pray.sakina.lk is a Worker deployed by hand: `bash build/make-site.sh _site && npx wrangler deploy`
+  (Shehan's Cloudflare login). A push to `main` deploys only pray.gear.lk (Pages).
 - `data/`, `assets/`, `.github` may be mode 555: `chmod -R u+w` before switching branches.
-- Zone files are `json.dumps(indent=2)` with no trailing newline; keep that byte form (Salah-board compares checksums).
+- Zone files are `json.dumps(indent=2)` with no trailing newline; keep that byte form (readers compare checksums).
 - Never commit the ACJU PDFs (public repo); `sources/` holds only their checksums.
-- ACJU file names: zones 03/09/12 are `NN.-…-Hanafi_MM_0MM.pdf`; zone 01 June dates read `Jun-1`.
-- Labs page unseen on a real phone / iOS Safari. `build/contrast-check.js` lives only on `build/pt-0-3`.
+- A fourth reader exists that older docs do not list: the desktop settings app's prayer page.
+
+## Resume
+Continue Prayer-Time-Site according to /project-playbook — read ROADMAP.md and HANDOFF.md in Prayer-Time-Site, then
+run `q answers` for PT9 and PT10 and record them in ADR 0001 Amendment 1. PT-7 only when its three conditions hold.
+Model: opus · Effort: medium.

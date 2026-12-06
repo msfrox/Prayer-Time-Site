@@ -1,6 +1,6 @@
 # 0001 — One prayer-times source: the published ACJU files, made a contract
 
-- **Status:** accepted 2026-12-02 on Shehan's word (re-decide sitting RD16): built and live since November. The site's address is now `pray.sakina.lk` (moved 25 to 26 Nov); where the text says `pray.gear.lk`, read the new address. Was proposed — pending Shehan's answers (the S15 planning sheet, Q10 and Q11)
+- **Status:** accepted, with Amendment 1 (2026-12-06, below: one address, and what a reader's copy must be). Accepted 2026-12-02 on Shehan's word (re-decide sitting RD16): built and live since November. The site's address is now `pray.sakina.lk` (moved 25 to 26 Nov); where the text says `pray.gear.lk`, read the new address. Was proposed — pending Shehan's answers (the S15 planning sheet, Q10 and Q11)
 - **Date:** 2026-11-16
 - **Applies to:** Prayer-Time-Site (the home of the data), Salah-board, the desktop's prayer
   popout (`the desktop bar's fetcher`), and any later faith app.
@@ -81,3 +81,44 @@ file (Salah-board ADR 0002).
   permissive CORS header (`access-control-allow-origin: *`, confirmed 2026-11-16).
 - If Shehan answers Q10 with "a Workers API", this ADR is superseded, but cards PT-1 and PT-2
   are still the first steps: an API would serve the same validated, versioned files.
+
+## Amendment 1 — 2026-12-06: one address, and what a reader's copy must be
+
+**Status: proposed. Decided on default 6 Dec 2026, not seen by Shehan** (questions page, card
+PT9). Nothing in the Decision above changes. This closes the gaps a read of all the readers
+found on 6 Dec.
+
+What was found. Every reader still holds a copy of the times, and point 4 says it should: a
+board or a laptop must work offline. The copies are not the problem. Four of them had come
+loose from the source:
+
+| Reader | Its copy on 6 Dec | Gap |
+|---|---|---|
+| Desktop bar | `its cache`, revision `2026-11-26.3`, synced by itself (PT-R1, done) | on a first fill it still reads this repo's folder off the disk; it still lists pray.gear.lk |
+| the desktop settings app, prayer page | none: reads `Prayer-Time-Site/data/` directly | breaks point 4; not in the ADR's reader list until now |
+| Salah-board, a running board | `~/.config/salahboard/data/`, synced by itself from pray.sakina.lk (SB-11, SB-13, v0.11.0) | the live board is not on v0.11.0 yet |
+| Salah-board, the set inside each release | `display/data/`, revision `2026-11-16.1` | two revisions behind: zone 05 (Feb, Apr, Jun, Sep, Nov) and zone 10 May carry the old wrong times. Zone 01, the live board's zone, is the same |
+
+The rules added:
+
+1. **One address.** The source is `https://pray.sakina.lk/data/`, entry point `manifest.json`.
+   No reader lists a second address. pray.gear.lk's `/data/` is switched off once the live
+   board runs v0.11.0 or later (card PT-7).
+2. **A copy is a synced set, never a second source.** A reader's copy is the whole set of one
+   published `revision`, kept with its manifest, checked by SHA-256, and never edited by hand.
+   A reader can always say which revision it shows.
+3. **One synced set per machine.** Where two programs on one machine show the times (the bar
+   and the desktop settings app), one of them syncs and the other reads that set. On the desktop the
+   bar's fetcher owns `its cache`; Settings reads it.
+4. **Nothing reads this repo's folder off the disk**, first fill included. The only exception
+   is a development override that is off unless an environment variable is set
+   (`BRILLIANT_PRAYER_DATA`, Salah-board's `sync-data.py --from`).
+5. **A copy shipped inside a release equals the published revision on release day.** The
+   release steps check the bundled manifest against the live one and stop when it is behind.
+   The vendored `pt-core.js` is refreshed by the same step.
+
+Why not go further and remove the copies (every reader asks the site each time): a masjid's
+board must show the right time with no internet, and so must a laptop on a plane. "Why not the
+others" above still holds.
+
+Cards: PT-7 here; SB-15 in Salah-board; R33 in the desktop bar; BS-27 in the desktop settings app.
