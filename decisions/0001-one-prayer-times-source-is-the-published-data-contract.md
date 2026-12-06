@@ -84,8 +84,8 @@ file (Salah-board ADR 0002).
 
 ## Amendment 1 — 2026-12-06: one address, and what a reader's copy must be
 
-**Status: proposed. Decided on default 6 Dec 2026, not seen by Shehan** (questions page, card
-PT9). Nothing in the Decision above changes. This closes the gaps a read of all the readers
+**Status: accepted 6 Dec 2026 on Shehan's word** (questions page, card PT9: "A. Accept all five
+rules."). Nothing in the Decision above changes. This closes the gaps a read of all the readers
 found on 6 Dec.
 
 What was found. Every reader still holds a copy of the times, and point 4 says it should: a
