@@ -127,7 +127,7 @@ Needs Shehan: the host name, DNS, and the deploy (a push to `main` deploys).
 Don't: change the layout or the look.
 
 ### PT-7 — Switch off the data on pray.gear.lk             [Sonnet] · effort low · ~30 min
-Status 2026-12-07: **waiting** on K29 (Shehan updating the live board); the change is built on local branch `pt-7-gear-data-off`, not merged, not pushed. Left: merge and push after K29, update the gear.lk line in `data/SCHEMA.md` (then regenerate the manifest), run the Done-when checks.
+Status 2026-12-07: **built** (`ee9245a`, local branch `pt-7-gear-data-off`, not merged, not pushed); waits on question K29 (Shehan updating the live board). Left: merge and push after K29, update the gear.lk line in `data/SCHEMA.md` (then regenerate the manifest), run the Done-when checks.
 Shehan, 7 Dec 2026 (question PT10): "A. Remove only the data from pray.gear.lk; its pages keep sending people to pray.sakina.lk." The card he answered said: "Only after you update the live board (card K29). Nothing is switched off before that." K29 the same day: "I will do it this week."
 Earlier status 2026-12-06: carded, waits on Shehan (PT10, K29).
 Why: ADR 0001 Amendment 1, rule 1: one address. pray.gear.lk still answers `/data/` only so older board versions keep getting timetable updates.
