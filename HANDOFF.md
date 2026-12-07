@@ -11,18 +11,20 @@ _Replace this file at the end of every session; git history keeps the old versio
   reads the bar's set).
 
 ## Next
-1. **PT-7** (Sonnet): switch off `/data/` on pray.gear.lk. Two of its three conditions are still open:
-   Shehan updating the live Salah-board (K29; its log must show `timetable auto-check (https://pray.sakina.lk/data/)`)
-   and his answer to PT10. R33 being live, the third condition, holds since 7 Dec.
+1. **PT-7** (Sonnet): PT10 answered 7 Dec (A: remove the data, keep the redirects). The change is built and
+   checked on local branch `pt-7-gear-data-off` (not pushed). It waits on K29, due 13 Dec: merge and push it once
+   the live board's log shows `timetable auto-check (https://pray.sakina.lk/data/)`.
 
 ## Checked
+- 7 Dec 23:34: on the branch, `verify-site` both modes ok (gear folder has no `data/`), 87 tests pass. Live:
+  pray.gear.lk is the redirect page and its `data/manifest.json` is still 200; pray.sakina.lk site and manifest 200.
 - 7 Dec 20:42: the bar's feed runs from the desktop bar `main` (`BASE_URLS` = pray.sakina.lk only); last run
   20:39, `state.json` revision `2026-11-26.3`, `error: null`.
 - 7 Dec 20:43, headless: the desktop settings app's `prayer_times.timetable('01', today)` matches the bar's
   `prayer-times.json` to the minute, revision `2026-11-26.3`. The Settings page itself was not opened.
 
 ## Held
-- Open on the questions page: PT10 (old pages when gear.lk's data goes), K37 (email ACJU about Nallur, PT-5),
+- Open on the questions page: K37 (email ACJU about Nallur, PT-5),
   K39 (deploy the Worker on every push).
 
 ## Gotchas
@@ -35,5 +37,5 @@ _Replace this file at the end of every session; git history keeps the old versio
 
 ## Resume
 Continue Prayer-Time-Site according to /project-playbook — read ROADMAP.md and HANDOFF.md in Prayer-Time-Site, then
-do PT-7 once K29 and PT10 are answered (`q answers --project Prayer-Time-Site`).
+do PT-7 once K29 is done (`q answers --project Prayer-Time-Site`).
 Model: opus · Effort: medium.
