@@ -151,11 +151,19 @@ from the cache; a corrupted download is rejected and the old set stays.
 Depends on: PT-1 merged and live.
 **Status 2026-12-06: done and live** (found built during the the owner's desktop close-out; this line was never written): the desktop bar `716718b` (synced from the manifest into `its cache`, SHA-256 checked, whole-set swap, previous set kept, `revision` published) and `843d647` (pray.sakina.lk first, pray.gear.lk as the stand-in). `test/test_prayer_fetch.py` 21/21, including "no checkout and no network shows the cached times" and "a corrupted download is rejected and the old set stays". Live: the cache's current set is `2026-11-26.3`, `prayer-times.json` says `dataSource: cache`, last check clean. gear.lk can retire once Salah-board reads sakina.lk too.
 
-### PT-R2, PT-R3, PT-R4 — the readers' side of ADR 0001 Amendment 1 (6 Dec 2026)
-The full cards live in the readers' repos; this is the pointer only.
-- **PT-R2 = Salah-board `SB-15`**: bundle the current revision in the release, and the release steps refuse a bundle that is behind.
-- **PT-R3 = the desktop bar `R33`**: the fetcher stops reading this repo's folder on a first fill and lists pray.sakina.lk only.
-- **PT-R4 = the desktop settings app `BS-27`**: the prayer page reads the bar's synced set, not this repo's folder.
+The readers' side of ADR 0001 Amendment 1 (6 Dec 2026). The full cards live in the readers' repos; these are pointers only.
+
+### PT-R2 — Salah-board bundles the current revision (`SB-15`)
+Status 2026-12-07: **done, released as Salah-board v0.11.1** (`3a1abcf`, merged `9de5a48`, Shehan's SB15-1 "A. Merge, tag v0.11.1 now", 6 Dec). The release bundle is `2026-11-26.3` and `sync-data.py --check-published` refuses a bundle behind the published revision. Updating the live board is tracked under PT-7.
+Do: bundle the current revision in the release, and the release steps refuse a bundle that is behind.
+
+### PT-R3 — the desktop bar's fetcher: no read of this repo's folder, one address (`R33`)
+Status 2026-12-07: **done and live** (the desktop bar `5fbad04`, on `main`). The feed unit runs `the desktop bar's fetcher` from the checkout, so `main` is what runs: `BASE_URLS` is pray.sakina.lk alone and `CHECKOUT` is gone. Looked 7 Dec 20:42: the last run was 20:39, `state.json` shows revision `2026-11-26.3` with `error: null`, and `prayer-times.json` is dated 2026-12-07. (the desktop bar's own R33 Status line still says "not merged", which is stale; that is for its lane.)
+Do: the fetcher stops reading this repo's folder on a first fill and lists pray.sakina.lk only.
+
+### PT-R4 — the desktop settings app's prayer page reads the bar's synced set (`BS-27`)
+Status 2026-12-07: **done** (the desktop settings app `1a282c5`, pushed; Settings runs from its checkout, so it is live at the next launch). Checked headless 7 Dec 20:43, no window: `prayer_times.timetable('01', 2026-12-07)` gives revision `2026-11-26.3` and 4:48 / 6:10 / 12:04 / 3:25 / 5:56 / 7:10, the same as the bar's `prayer-times.json`. The page itself was not opened (live desktop).
+Do: the prayer page reads the bar's synced set, not this repo's folder.
 
 ## Later (not carded)
 

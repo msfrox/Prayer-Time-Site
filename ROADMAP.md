@@ -40,9 +40,9 @@ Makes this repo the one prayer-times source for the family (Salah-board, the own
 | ID | What | Where | Status |
 |---|---|---|---|
 | PT-R1 | the desktop's prayer fetcher syncs from the manifest | the desktop bar (S7) | done and live (bar `716718b`, `843d647`) |
-| PT-R2 | Release bundle carries the current revision; release refuses a stale one | Salah-board `SB-15` | carded 2026-12-06 |
-| PT-R3 | Fetcher: no read of this repo's folder, one address | the desktop bar `R33` | carded 2026-12-06 |
-| PT-R4 | Settings prayer page reads the bar's synced set | the desktop settings app `BS-27` | carded 2026-12-06 |
+| PT-R2 | Release bundle carries the current revision; release refuses a stale one | Salah-board `SB-15` | done 2026-12-07: released as v0.11.1; the live board update is K29 (PT-7) |
+| PT-R3 | Fetcher: no read of this repo's folder, one address | the desktop bar `R33` | done and live 2026-12-07 (bar `5fbad04`) |
+| PT-R4 | Settings prayer page reads the bar's synced set | the desktop settings app `BS-27` | done 2026-12-07 (settings `1a282c5`), checked headless |
 
 ## Later
 
