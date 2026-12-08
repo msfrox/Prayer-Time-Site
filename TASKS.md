@@ -106,7 +106,7 @@ Don't: claim it looks right. Say "not seen on a screen, needs Shehan's look" and
 branch preview steps. Don't delete the previews. Don't merge to `main`.
 
 ### PT-5 — Nallur override                                [Sonnet] · effort low · ~20 min
-**BLOCKED on ACJU's answer (the owner's notes).**
+**Status 9 Dec 2026:** blocked, not built: ACJU's answer is still missing. The email is question K37 (parked under Later, not marked sent). Don't start a lane on this card until K37 has ACJU's reply.
 Why: ACJU lists "Nallur" under Zone 02; it is probably the Nallur GN division in Poonakary DS,
 not Nallur in Jaffna town. Until confirmed it sits in Zone 03.
 Context to read: README "Deferred", `build/build-zones.js` `OVERRIDES`, `build/README.md`.
