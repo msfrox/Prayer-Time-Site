@@ -12,7 +12,7 @@ commits; work on a branch, because **a push to `main` deploys the pray.gear.lk r
 ---
 
 ### PT-0 — Deploy only the site, not the repo            [Sonnet] · effort medium · ~30 min
-**Status 2026-11-17:** Done (`2d0ec37`; allowlisted `_site/` via `build/make-site.sh`). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
+**Status 2026-11-17:** Done (`41753aa`; allowlisted `_site/` via `build/make-site.sh`). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
 Why: `.github/workflows/pages.yml` uploads the whole repo root (`path: '.'`), so `BACKLOG.md`,
 `TASKS.md`, `HANDOFF.md`, the owner's notes, `decisions/`, `tests/` and `build/` are all served
 publicly at the site the moment they reach `main`.
@@ -28,7 +28,7 @@ the inject step; every path in `sw.js`'s cache list exists in `_site/`.
 Don't: merge to `main` yourself; Shehan merges. Don't drop `CNAME`.
 
 ### PT-1 — The data contract: manifest and schema        [Sonnet] · effort medium · ~1.5 h
-**Status 2026-11-17:** Done (`528a3c3`; manifest, schema, checksum test). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
+**Status 2026-11-17:** Done (`5e45e90`; manifest, schema, checksum test). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
 Why: consumers need to know whether their copy of the timetable is current (ADR 0001).
 Context to read: `decisions/0001-…`, README "Updating prayer-time data", `data/zones.json`,
 one `data/zoneNN-MM.json`, `tests/README.md`.
@@ -49,7 +49,7 @@ Don't: rename or reformat any existing data file (the checksums are the point, a
 has byte-identical copies today). Don't add a build step to the site.
 
 ### PT-2 — Validate the timetable itself                 [Sonnet] · effort medium · ~1.5 h
-**Status 2026-11-17:** Done (`871e096`; the one flagged value is in BUGS.md). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
+**Status 2026-11-17:** Done (`ac7f5ad`; the one flagged value is in BUGS.md). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
 Why: the tables were typed in by hand from a PDF. A wrong minute is invisible until someone
 prays by it. Nothing checks the values today (`build/validate.js` checks zone polygons only).
 Context to read: `decisions/0001-…` point 5, one zone file, `tests/`.
@@ -66,7 +66,7 @@ Don't: "fix" a value the suite flags. ACJU's PDF is the source; a flagged value 
 than about 20 problems, stop and report: the 2-minute rule is probably wrong, not the data.
 
 ### PT-3 — One zone list, and a versioned engine         [Sonnet] · effort medium · ~1 h
-**Status 2026-11-17:** Done (`0325c97`). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
+**Status 2026-11-17:** Done (`1ca41ca`). Taken from the commits, 2026-11-21 docs pass; the card's own Done-when was not re-run.
 Why: `assets/js/pt-core.js` inlines its own zone list, which already words zones 08 and 10
 differently from `data/zones.json`; and Salah-board needs to vendor the engine unmodified
 (ADR 0001, Salah-board ADR 0002).
@@ -85,8 +85,8 @@ Don't: change any function's behaviour or signature. Don't convert to ES modules
 loads it with a plain `<script>` tag.
 
 ### PT-4 — Promote the picked layout and palette          [Sonnet] · effort medium · ~3 h
-**Status 7 Dec 2026:** dropped: Shehan closed it on 26 Nov (4669e56); Ambient stays a Labs page, the classic page stays home, `build/pt-0-3` is not merged.
-**Earlier status 2026-11-18:** Partly done. On `main`, Ambient v9 is live as a Labs page, `/labs/ambient.html` (`5e09568`, `67cb755`); `/` is still the classic v8 page. The full swap (Ambient as `/`, `classic.html`, v9.0.0) is built on branch `build/pt-0-3` (`64b0da1`, pushed, not merged). Waits on Shehan's go after he tries Labs on his phone. Taken from the commits, 2026-11-21 docs pass.
+**Status 7 Dec 2026:** dropped: Shehan closed it on 26 Nov (e430ff4); Ambient stays a Labs page, the classic page stays home, `build/pt-0-3` is not merged.
+**Earlier status 2026-11-18:** Partly done. On `main`, Ambient v9 is live as a Labs page, `/labs/ambient.html` (`1e3b3ee`, `7916f11`); `/` is still the classic v8 page. The full swap (Ambient as `/`, `classic.html`, v9.0.0) is built on branch `build/pt-0-3` (`9762ea1`, pushed, not merged). Waits on Shehan's go after he tries Labs on his phone. Taken from the commits, 2026-11-21 docs pass.
 **CLOSED 2026-11-26 (Shehan's call, in chat: "prayer time, however it is right now, on prayer time is okay. So close everything on prayer time.").** Ambient stays a Labs page, the classic page stays home, and `build/pt-0-3` is not merged (the branch is kept, nothing deleted).
 Why: closes the two picks open since June (ADR 0002).
 Context to read: `decisions/0002-…` (the feature list in point 1 is the acceptance test),
@@ -116,7 +116,7 @@ Done when: `validate.js` passes with a new Nallur test point; manifest test pass
 Don't: do this on a guess.
 
 ### PT-6 — Move the site to the sakina.lk domain                [Sonnet] · effort medium · ~2 h
-**Status 7 Dec 2026:** done (d52b242): pray.sakina.lk serves the site and data, pray.gear.lk redirects, docs and share texts point at the new host. Left, each on its own card: the optional deploy on push is K39; switching off gear.lk's data is PT-7.
+**Status 7 Dec 2026:** done (7ea1572): pray.sakina.lk serves the site and data, pray.gear.lk redirects, docs and share texts point at the new host. Left, each on its own card: the optional deploy on push is K39; switching off gear.lk's data is PT-7.
 Earlier status: **step 1 done 2026-11-25** (host from Shehan: "use pray.sakina.lk … use Wrangler"). https://pray.sakina.lk is live: Worker `prayer-time-site` (static assets from `build/make-site.sh`, `wrangler.jsonc`, `build/worker.js`), deployed with `bash build/make-site.sh _site && npx wrangler deploy`. Share texts say pray.sakina.lk. pray.gear.lk stays on GitHub Pages, unchanged. **Superseded 2026-11-26 (Shehan): "shall we just add a redirect to pray.gear.lk and make pray.sakina.lk the only one" → "Yes, redirect pages"** (replaces the earlier "keep both for now. retire after about 6 months."). pray.gear.lk pages now redirect to the same path on pray.sakina.lk (`build/make-gear-redirect.sh`, run only in `pages.yml`; CI checks it with `verify-site.sh --gear`); `/data/` keeps answering there. The old address retires fully once the Salah-board reads from pray.sakina.lk (card in Salah-board TASKS.md). **Docs repointed 2026-11-26** (README, SCHEMA.md, ROADMAP, TASKS, the owner's notes, Labs/designs pages; ADR 0001 is history and keeps the old URL). **Worker deploy on push: not set up.** The only workflow is `pages.yml` (gear.lk redirect); the Worker is deployed by hand. Recommended and decided on default (26 Nov), not seen by Shehan: keep the manual deploy for now (`bash build/make-site.sh _site && npx wrangler deploy`), since a push to `main` then cannot ship a broken site to the real host.
 **Left, needs Shehan:** (1) deploy the Worker once so the repointed Labs/designs text is live: run the command above from this repo (wrangler needs his Cloudflare login). (2) Optional, to deploy on push: create a Cloudflare API token (template "Edit Cloudflare Workers"), add it as repo secret `CLOUDFLARE_API_TOKEN` and the account id as `CLOUDFLARE_ACCOUNT_ID` (Settings → Secrets and variables → Actions), then ask for a `deploy-worker` job: checkout, `bash build/make-site.sh _site`, `bash build/verify-site.sh _site`, `npx wrangler deploy` (cloudflare/wrangler-action@v3), on push to `main`. (3) PT-R1 readers (the owner's desktop fetcher, Salah-board) move to pray.sakina.lk/data/, then gear.lk retires.
 Why: Shehan, 25 Nov 2026: the site is fine as it is; "only thing is, we have to move that to the Sakina.lk domain".
@@ -127,7 +127,7 @@ Needs Shehan: the host name, DNS, and the deploy (a push to `main` deploys).
 Don't: change the layout or the look.
 
 ### PT-7 — Switch off the data on pray.gear.lk             [Sonnet] · effort low · ~30 min
-Status 2026-12-07: **built** (`ee9245a`, local branch `pt-7-gear-data-off`, not merged, not pushed); waits on question K29 (Shehan updating the live board). Left: merge and push after K29, update the gear.lk line in `data/SCHEMA.md` (then regenerate the manifest), run the Done-when checks.
+Status 2026-12-07: **built** (`d439f69`, local branch `pt-7-gear-data-off`, not merged, not pushed); waits on question K29 (Shehan updating the live board). Left: merge and push after K29, update the gear.lk line in `data/SCHEMA.md` (then regenerate the manifest), run the Done-when checks.
 Shehan, 7 Dec 2026 (question PT10): "A. Remove only the data from pray.gear.lk; its pages keep sending people to pray.sakina.lk." The card he answered said: "Only after you update the live board (card K29). Nothing is switched off before that." K29 the same day: "I will do it this week."
 Earlier status 2026-12-06: carded, waits on Shehan (PT10, K29).
 Why: ADR 0001 Amendment 1, rule 1: one address. pray.gear.lk still answers `/data/` only so older board versions keep getting timetable updates.
