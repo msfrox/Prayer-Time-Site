@@ -1,5 +1,9 @@
 # Data bugs — flagged by the timetable suite (`tests/timetable.test.js`)
 
+> **Frozen 10 Dec 2026.** Every bug row in this file is now an issue on `msfrox/Prayer-Time-Site`, word for word;
+> `docs/issue-map.md` maps each old id to its number. Don't edit this file: new work, bugs and ideas are
+> GitHub issues. It is kept as it was, for history.
+
 ACJU's PDF is the source: each flagged value is checked against it, then the file is
 corrected, the entry removed from `tests/known-issues.json`, the manifest regenerated and
 `revision` bumped (README, "How to change the data").
