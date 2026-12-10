@@ -1,5 +1,9 @@
 # Backlog
 
+> **Frozen 10 Dec 2026.** Every line in this file is now an issue on `msfrox/Prayer-Time-Site`, word for word;
+> `docs/issue-map.md` maps each old id to its number. Don't edit this file: new work, bugs and ideas are
+> GitHub issues. It is kept as it was, for history.
+
 > **2026-11-16:** the two picks below are now card **PT-4** in `TASKS.md` (how a pick is
 > promoted: `decisions/0002-…`), and Nallur is **PT-5**. Answer the picks in the owner's notes.
 > The tracker is `ROADMAP.md`.
