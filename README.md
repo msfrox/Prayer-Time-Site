@@ -162,28 +162,37 @@ added as a one-line override in `build/build-zones.js` (the `OVERRIDES` section)
 ## Repository structure
 
 ```
-/                        ← Website root (deploys as-is to GitHub Pages)
-├── index.html           ← Entire page structure
+/                        ← Repo root (only the files listed in build/make-site.sh are published)
+├── index.html           ← The live page
+├── sw.js, manifest.json ← Service worker (offline shell) and PWA manifest
+├── labs.html, labs/     ← Labs: Ambient and the other UI experiments (ui-*.html)
+├── designs.html, design-N.html ← Colour-theme pickers (open issue #1)
 ├── assets/
-│   ├── css/style.css    ← All styling (~33 KB, ~7.5 KB gzip)
-│   ├── js/pt-core.js    ← DOM-agnostic core: data/time logic, geofencing, Qibla, Hijri (~15 KB, ~5.4 KB gzip)
-│   └── js/app.js        ← DOM layer on pt-core.js: render + events (~37 KB, ~11 KB gzip)
-├── data/
-│   ├── zones.json           ← Zone → district list (loaded at startup)
-│   ├── zones.geojson        ← 13 zone polygons (lazy-loaded on "Locate Me", ~118 KB)
+│   ├── css/             ← style.css (live page) plus the labs and theme sheets
+│   ├── js/pt-core.js    ← DOM-agnostic core: data/time logic, geofencing, Qibla, Hijri (see assets/js/PT-CORE.md)
+│   ├── js/app.js        ← DOM layer on pt-core.js: render + events
+│   ├── js/ambient.js    ← Labs Ambient page
+│   └── fonts/, images/
+├── data/                ← The published prayer-times contract (see data/SCHEMA.md)
+│   ├── manifest.json        ← Revision and a sha256 for every other file
+│   ├── schema/              ← JSON Schemas for the files below
+│   ├── zones.json           ← Zone → district list (the one zone list)
+│   ├── zones.geojson        ← 13 zone polygons (lazy-loaded on "Locate Me")
 │   └── zoneNN-MM.json       ← Times per zone per month; 156 files, one loaded at a time
-├── build/               ← One-time offline scripts — never run in production
-│   ├── build-zones.js       ← Generates zones.geojson from ADM2/ADM3 sources
-│   ├── validate.js          ← Spot-checks known towns against zone output
-│   ├── accuracy-sweep.js    ← Dense random-point accuracy test
-│   ├── adm2.geojson         ← geoBoundaries ADM2 (25 districts)
-│   ├── adm3.geojson         ← geoBoundaries ADM3 (DS divisions, Ampara cut only)
-│   └── package.json         ← turf, mapshaper (build deps only)
-├── tests/               ← Unit tests for assets/js/pt-core.js (vitest, no browser)
+├── build/               ← Offline scripts and deploy helpers (see build/README.md)
+│   ├── make-site.sh, verify-site.sh, make-gear-redirect.sh ← assemble and check the deployable folder
+│   ├── make-manifest.js, sync-zones.js ← data manifest and zone-list sync
+│   ├── worker.js            ← Cloudflare Worker entry for pray.sakina.lk
+│   └── build-zones.js, validate.js, accuracy-sweep.js ← zone boundary tools
+├── tests/               ← vitest suite for pt-core.js, the data files and the manifest
+├── decisions/           ← ADRs 0001 (data contract) and 0002 (layout and palette)
+├── sources/             ← Checksums of the ACJU PDFs (the PDFs themselves are never committed)
+├── docs/                ← Research notes
+├── ROADMAP.md, HANDOFF.md, TASKS.md, BACKLOG.md, BUGS.md ← project notes (work now tracked in GitHub issues)
 ├── CNAME                ← pray.gear.lk (GitHub Pages: redirect + /data/ only)
 ├── wrangler.jsonc       ← the Worker that serves pray.sakina.lk
 ├── LICENSE              ← CC BY-NC-SA 4.0
-└── .github/workflows/   ← GitHub Actions Pages deploy on push
+└── .github/workflows/   ← GitHub Pages deploy on push
 ```
 
 ---
