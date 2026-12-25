@@ -20,7 +20,7 @@ The zone 05 copy is also what BUGS.md #1 flagged (1 Apr asr): the real value is 
 **How sure:** every table of the 2026 set was read three independent ways (poppler text layer,
 pdfminer.six character boxes, tesseract OCR of each of the 33,306 rendered cells) and all three agree.
 
-**Source PDFs:** kept outside the repo, on two private machines; `sources/README.md` says where and holds their checksums.
+**Source PDFs:** kept outside the repo; `sources/README.md` holds their checksums.
 
 **What changed in the data (branch `claude/heuristic-kilby-26722e`, not merged):** the 6 files
 now carry ACJU's values; `manifest.json` revision `2026-11-26.2`, `source.edition` recorded; every

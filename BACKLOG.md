@@ -5,7 +5,7 @@
 > GitHub issues. It is kept as it was, for history.
 
 > **2026-11-16:** the two picks below are now card **PT-4** in `TASKS.md` (how a pick is
-> promoted: `decisions/0002-…`), and Nallur is **PT-5**. Answer the picks in the owner's notes.
+> promoted: `decisions/0002-…`), and Nallur is **PT-5**.
 > The tracker is `ROADMAP.md`.
 
 ## Pending

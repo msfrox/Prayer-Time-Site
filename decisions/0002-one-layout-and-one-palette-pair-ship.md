@@ -1,6 +1,6 @@
 # 0002 — One layout and one palette pair ship; the previews are archived
 
-- **Status:** closed, not adopted, 2026-12-02 on Shehan's word (re-decide sitting RD16): on 25 Nov he said the site is fine as it is and PT-4 was closed. Was proposed — pending Shehan's answers (the S15 planning sheet, Q12, Q13, Q14)
+- **Status:** closed, not adopted, by the owner 2026-12-02: on 25 Nov the owner decided the site is fine as it is, and PT-4 was closed. Was proposed until then
 - **Date:** 2026-11-16
 
 ## Context
@@ -11,7 +11,7 @@ Since June 2026 the site has carried five layout experiments (`ui-*.html`, liste
 colour theme" open since 2026-06-13. Eleven extra pages mean eleven places a core change has
 to be checked, and the live page still links to the picker.
 
-The pick is Shehan's eye. This ADR records only *how* a pick is promoted, so the build
+The pick is the owner's, by eye. This ADR records only *how* a pick is promoted, so the build
 session does not have to decide it.
 
 ## Decision
@@ -34,6 +34,6 @@ session does not have to decide it.
 
 ## Consequences
 
-- The promotion card (PT-4) is blocked until Q12 and Q13 are answered. Nothing else is.
+- The promotion card (PT-4) is blocked until the layout and palette are picked. Nothing else is.
 - Pieces worth keeping from the experiments that were not picked (the Orbit dial, the Bento
   Qibla compass, the Ambient sky) stay readable in `archive/` for reuse in other projects.

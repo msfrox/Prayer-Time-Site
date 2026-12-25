@@ -1,4 +1,4 @@
-# Handoff: Prayer-Time-Site, 2026-12-25 23:29, Sonnet 5.6
+# Handoff: Prayer-Time-Site, 2026-12-25 23:29
 
 ## State
 
@@ -9,7 +9,7 @@
   stylesheets differ in a comment, and the service worker is labelled `54c187b` (26 Nov).
 - Data revision `2026-11-26.3` on both hosts, the same as the repo.
 - Finished work sits on local branches that are **not pushed and not merged**, held for the owner's
-  look. They exist only on the maintainer's machine:
+  look. They are not on GitHub:
 
 | Branch | What it does |
 |---|---|
@@ -56,5 +56,5 @@
 
 ## Resume
 
-Continue Prayer-Time-Site according to /project-playbook — read ROADMAP.md and HANDOFF.md, then
+Read ROADMAP.md and HANDOFF.md, then
 deploy the Worker if the owner says so.
