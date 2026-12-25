@@ -1,41 +1,60 @@
-# HANDOFF — Prayer-Time-Site (2026-12-07)
-
-Questions for Shehan are on the questions page (`q open "Prayer-Time-Site"`), not in this repo.
-_Replace this file at the end of every session; git history keeps the old versions._
+# Handoff: Prayer-Time-Site, 2026-12-25 23:29, Sonnet 5.6
 
 ## State
-- The project is done as a site (Shehan, 26 Nov). What is left is the data contract's last step, PT-7.
-- Live data is revision `2026-11-26.3` on https://pray.sakina.lk/data/ (and still on pray.gear.lk/data/).
-- ADR 0001 Amendment 1 (one address, one synced set per machine) was accepted 6 Dec (PT9). Its reader cards
-  are all done: PT-R2 (Salah-board v0.11.1), PT-R3 (bar fetcher, sakina.lk only, live), PT-R4 (Settings
-  reads the bar's set).
+
+- **pray.gear.lk** is current with `main` at `fe4beea`: the last Pages run for it succeeded on
+  15 Dec, and the home page is the redirect.
+- **pray.sakina.lk** is behind `main`. Compared file by file today: `data/` and the pages match;
+  the response lacks the `nosniff`, referrer and permissions headers added in `db15e24`, two
+  stylesheets differ in a comment, and the service worker is labelled `54c187b` (26 Nov).
+- Data revision `2026-11-26.3` on both hosts, the same as the repo.
+- Finished work sits on local branches that are **not pushed and not merged**, held for the owner's
+  look. They exist only on the maintainer's machine:
+
+| Branch | What it does |
+|---|---|
+| `local/a2-sri-lanka-time` | Sri Lanka time everywhere (decision 0003); also carries the month-end fix |
+| `local/a2-month-end` | A page left open past a month end errors every second instead of reloading |
+| `local/a2-hijri-share` | The share text for a picked day prints today's Hijri date |
+| `local/a2-offline-data` | Keeps the chosen zone's 12 months for offline use |
+| `local/a2-home-375-contrast` | Contrast, keyboard scrolling and minimum text size on small screens |
+| `local/a2-ci-tests` | Runs the tests on push and pull request |
+| `local/a2-readme-zones` | README wording; superseded by the 25 Dec rewrite, can be dropped |
+| `pt-7-gear-data-off` | pray.gear.lk publishes redirects only, no `data/` |
 
 ## Next
-1. **PT-7** (Sonnet): PT10 answered 7 Dec (A: remove the data, keep the redirects). The change is built and
-   checked on local branch `pt-7-gear-data-off` (not pushed). It waits on K29, due 13 Dec: merge and push it once
-   the live board's log shows `timetable auto-check (https://pray.sakina.lk/data/)`.
+
+1. Deploy the Worker (command in [README.md](README.md#how-it-ships)), then check the headers with
+   `curl -sI https://pray.sakina.lk/`.
+2. After the owner's look, rebase and merge the branches above. Not tried against today's `main`.
+3. `pt-7-gear-data-off`: merge only after the display board that still reads pray.gear.lk has been
+   updated to read pray.sakina.lk. Its issue (#15) is closed, but the change is not on `main`. When
+   it merges, correct the pray.gear.lk lines in `data/SCHEMA.md` (then regenerate the manifest) and
+   in the README.
 
 ## Checked
-- 7 Dec 23:34: on the branch, `verify-site` both modes ok (gear folder has no `data/`), 87 tests pass. Live:
-  pray.gear.lk is the redirect page and its `data/manifest.json` is still 200; pray.sakina.lk site and manifest 200.
-- 7 Dec 20:42: the bar's feed runs from the desktop bar `main` (`BASE_URLS` = pray.sakina.lk only); last run
-  20:39, `state.json` revision `2026-11-26.3`, `error: null`.
-- 7 Dec 20:43, headless: the desktop settings app's `prayer_times.timetable('01', today)` matches the bar's
-  `prayer-times.json` to the minute, revision `2026-11-26.3`. The Settings page itself was not opened.
+
+- 25 Dec, on `fe4beea`: `npm ci` (0 vulnerabilities), `npm test` 87 passed, `make-site.sh`,
+  `verify-site.sh` (both modes) ok, `sync-zones.js` and `make-manifest.js` changed nothing, a local
+  server answered 200 for the page and the manifest.
+- Live, by `curl`: both hosts and their manifests.
+- Not checked: the pages in a browser, location, sharing, offline use, the zone boundary scripts,
+  whether the display board has been updated.
 
 ## Held
-- Open on the questions page: K37 (email ACJU about Nallur, PT-5),
-  K39 (deploy the Worker on every push).
+
+- Merging the local branches, and the data switch-off: the owner.
+- Which Nallur: an answer from ACJU (#12).
 
 ## Gotchas
-- pray.sakina.lk is a Worker deployed by hand: `bash build/make-site.sh _site && npx wrangler deploy`
-  (Shehan's Cloudflare login). A push to `main` deploys only pray.gear.lk (Pages, a redirect plus `/data/`).
-- The repo is public.
-- `data/`, `assets/`, `.github` may be mode 555: `chmod -R u+w` before switching branches.
-- Zone files are `json.dumps(indent=2)` with no trailing newline; keep that byte form (readers compare checksums).
-- Never commit the ACJU PDFs (public repo); `sources/` holds only their checksums.
+
+- A push to `main` does not update pray.sakina.lk.
+- The repository is public.
+- Zone files keep their byte form (2-space JSON, no trailing newline); readers compare checksums.
+- Never commit the ACJU PDFs.
+- `TASKS.md`, `BUGS.md` and `BACKLOG.md` are frozen; work is tracked in GitHub issues.
 
 ## Resume
-Continue Prayer-Time-Site according to /project-playbook — read ROADMAP.md and HANDOFF.md in Prayer-Time-Site, then
-do PT-7 once K29 is done (`q answers --project Prayer-Time-Site`).
-Model: opus · Effort: medium.
+
+Continue Prayer-Time-Site according to /project-playbook — read ROADMAP.md and HANDOFF.md, then
+deploy the Worker if the owner says so.
