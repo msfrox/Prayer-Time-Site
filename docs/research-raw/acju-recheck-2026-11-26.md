@@ -7,7 +7,7 @@ is in [`docs/general/acju-recheck.md`](../general/acju-recheck.md).
 
 - Page: https://www.acju.lk/prayer-times/ (the QR on each PDF points here). It links exactly
   156 PDFs, 13 zones × 12 months, all under `wp-content/uploads/2026/10/`.
-- Downloaded 26 Nov 2026; kept outside the repo (two private machines; `sources/README.md`), checksums in `sources/acju-2026-09-15/SHA256SUMS`. Shehan's `(private archive)/05.-Anuradhapura-4.pdf` is byte-identical to the
+- Downloaded 26 Nov 2026; kept outside the repo, checksums in `sources/acju-2026-09-15/SHA256SUMS`. An earlier separate download of `05.-Anuradhapura-4.pdf` is byte-identical to the
   site's copy.
 - **Edition:** no year, edition or revision date is printed on any page. The PDF metadata says
   Adobe InDesign 15.0, created **15 Sep 2026** (all 156, 15:50–16:40 +0530); uploaded October 2026.
@@ -70,11 +70,10 @@ new edition adds the Hanafi column and corrects one table. The differences have 
 
 ## The 2025 edition (found on disk afterwards)
 
-Shehan's earlier download was at `(private archive)/PDF/`: 156 PDFs, made
-28 May – 2 Dec 2025 (most on 1 Jul 2025), six time columns, no Hanafi. Kept in place and copied to a private server
-(`sources/README.md`), checksums in `sources/acju-2025/SHA256SUMS`; the original download URL was not recorded. One other copy of
-its zone 01 January sits in `(private archive)/` (byte-identical);
-`(private archive)/Sri Lanka Prayer Times.pdf` is a printout of the site's code, not a timetable.
+The owner's earlier download: 156 PDFs, made
+28 May – 2 Dec 2025 (most on 1 Jul 2025), six time columns, no Hanafi. Kept as a reference copy
+(`sources/README.md`), checksums in `sources/acju-2025/SHA256SUMS`; the original download URL was not recorded.
+One other copy of its zone 01 January is byte-identical.
 
 Parsed with the same text-layer method (keyed by the zone in the file name and the month of the rows):
 

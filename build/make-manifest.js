@@ -19,7 +19,7 @@ const DEFAULTS = {
   contract: 1,
   revision: '2026-11-16.1',
   revised: '2026-11-16',
-  source: { name: 'ACJU', url: 'https://www.acju.lk', edition: 'unknown — confirm with Shehan' },
+  source: { name: 'ACJU', url: 'https://www.acju.lk', edition: 'unknown — confirm with the owner' },
 };
 
 function arg(name) {
