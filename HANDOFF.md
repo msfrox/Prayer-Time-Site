@@ -1,12 +1,10 @@
-# Handoff: Prayer-Time-Site, 2026-12-25 23:29
+# Handoff: Prayer-Time-Site, 2026-12-26
 
 ## State
 
-- **pray.gear.lk** is current with `main` at `fe4beea`: the last Pages run for it succeeded on
-  15 Dec, and the home page is the redirect.
-- **pray.sakina.lk** is behind `main`. Compared file by file today: `data/` and the pages match;
-  the response lacks the `nosniff`, referrer and permissions headers added in `db15e24`, two
-  stylesheets differ in a comment, and the service worker is labelled `54c187b` (26 Nov).
+- **pray.sakina.lk** was deployed on 26 Dec from `0364f71` (the WhatsApp and email buttons, and the
+  `nosniff`, referrer and permissions headers from `db15e24`). Only documentation has changed since.
+- **pray.gear.lk** is current with `main`: a push publishes it.
 - Data revision `2026-11-26.3` on both hosts, the same as the repo.
 - Finished work sits on local branches that are **not pushed and not merged**, held for the owner's
   look. They are not on GitHub:
@@ -24,10 +22,8 @@
 
 ## Next
 
-1. Deploy the Worker (command in [README.md](README.md#how-it-ships)), then check the headers with
-   `curl -sI https://pray.sakina.lk/`.
-2. After the owner's look, rebase and merge the branches above. Not tried against today's `main`.
-3. `pt-7-gear-data-off`: merge only after the display board that still reads pray.gear.lk has been
+1. After the owner's look, rebase and merge the branches above. Not tried against today's `main`.
+2. `pt-7-gear-data-off`: merge only after the display board that still reads pray.gear.lk has been
    updated to read pray.sakina.lk. Its issue (#15) is closed, but the change is not on `main`. When
    it merges, correct the pray.gear.lk lines in `data/SCHEMA.md` (then regenerate the manifest) and
    in the README.
@@ -37,8 +33,9 @@
 - 25 Dec, on `fe4beea`: `npm ci` (0 vulnerabilities), `npm test` 87 passed, `make-site.sh`,
   `verify-site.sh` (both modes) ok, `sync-zones.js` and `make-manifest.js` changed nothing, a local
   server answered 200 for the page and the manifest.
-- Live, by `curl`: both hosts and their manifests.
-- Not checked: the pages in a browser, location, sharing, offline use, the zone boundary scripts,
+- Live, by `curl`: both hosts and their manifests. On 26 Dec, after the deploy: the three headers, the
+  service worker's label `0364f71` and data revision `2026-11-26.3` on pray.sakina.lk.
+- Not checked: the WhatsApp button on a real phone, location, sharing, offline use, the zone boundary scripts,
   whether the display board has been updated.
 
 ## Held
@@ -56,5 +53,4 @@
 
 ## Resume
 
-Read ROADMAP.md and HANDOFF.md, then
-deploy the Worker if the owner says so.
+Read ROADMAP.md and HANDOFF.md, then take the first item under Next that the owner has cleared.

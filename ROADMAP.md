@@ -7,7 +7,6 @@ The guide to the other docs is in [README.md](README.md#where-to-look-next).
 
 ## Now
 
-- Deploy the Worker so pray.sakina.lk has what is merged ([HANDOFF.md](HANDOFF.md)).
 - Stop publishing `data/` on pray.gear.lk, once the last older reader has moved ([HANDOFF.md](HANDOFF.md)).
 - Show Sri Lanka time wherever the visitor is ([decision 0003](decisions/0003-prayer-times-always-in-sri-lanka-time.md)): accepted, not on `main`.
 
